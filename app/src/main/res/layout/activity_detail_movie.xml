@@ -5,10 +5,9 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".moviedetail.DetailMovieActivity">
+    tools:context=".detail.DetailMovieActivity">
 
     <androidx.core.widget.NestedScrollView
-        android:id="@+id/nsvContent"
         android:layout_width="0dp"
         android:layout_height="0dp"
         app:layout_constraintBottom_toBottomOf="parent"
@@ -42,7 +41,6 @@
                 tools:ignore="contentDescription" />
 
             <ImageView
-                android:id="@+id/ivPlay"
                 android:layout_width="@dimen/_48sdp"
                 android:layout_height="@dimen/_48sdp"
                 android:layout_marginTop="@dimen/_21sdp"

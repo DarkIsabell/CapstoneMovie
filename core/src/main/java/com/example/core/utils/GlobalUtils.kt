@@ -4,7 +4,6 @@ import android.os.SystemClock
 import android.view.View
 
 fun Int?.orZero() = this ?: 0
-fun Long?.orZero() = this ?: 0L
 fun Double?.orZero() = this ?: 0.0
 fun Boolean?.orFalse() = this ?: false
 

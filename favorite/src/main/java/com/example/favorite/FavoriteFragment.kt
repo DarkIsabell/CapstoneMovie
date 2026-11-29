@@ -7,9 +7,9 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.GridLayoutManager
+import com.example.capstonemovie.detail.DetailMovieActivity
 import com.example.capstonemovie.movie.MovieFragment.Companion.EXTRA_MOVIE
 import com.example.capstonemovie.movie.model.MovieUiModel
-import com.example.capstonemovie.moviedetail.DetailMovieActivity
 import com.example.favorite.databinding.FragmentFavoriteBinding
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import org.koin.core.context.loadKoinModules

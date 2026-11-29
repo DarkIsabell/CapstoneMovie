@@ -2,7 +2,6 @@ package com.example.capstonemovie.movie.mapper
 
 import com.example.capstonemovie.movie.model.MovieUiModel
 import com.example.core.domain.model.MovieDomain
-import com.example.core.utils.toShortMonth
 
 object MovieMapper {
 
@@ -10,7 +9,7 @@ object MovieMapper {
         id = input.id,
         title = input.title,
         overview = input.overview,
-        releaseDate = input.releaseDate.toShortMonth(),
+        releaseDate = input.releaseDate,
         rating = input.voteAverage.toString(),
         labelAdult = input.adult,
         posterPath = input.posterPath,

@@ -1,4 +1,4 @@
-package com.example.capstonemovie.moviedetail
+package com.example.capstonemovie.detail
 
 import android.os.Bundle
 import androidx.activity.enableEdgeToEdge

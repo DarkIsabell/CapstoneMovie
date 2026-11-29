@@ -3,6 +3,7 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <uses-permission android:name="android.permission.INTERNET" />
+    <uses-sdk tools:overrideLibrary="androidx.security" />
 
     <application
         android:name=".MyApplication"
@@ -25,7 +26,7 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".moviedetail.DetailMovieActivity"
+            android:name=".detail.DetailMovieActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
     </application>

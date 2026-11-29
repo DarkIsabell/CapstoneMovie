@@ -1,4 +1,4 @@
-package com.example.capstonemovie.moviedetail
+package com.example.capstonemovie.detail
 
 import androidx.lifecycle.ViewModel
 import com.example.capstonemovie.movie.mapper.toDomain

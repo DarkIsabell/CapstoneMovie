@@ -15,10 +15,10 @@ import androidx.viewpager2.widget.MarginPageTransformer
 import androidx.viewpager2.widget.ViewPager2
 import com.example.capstonemovie.R
 import com.example.capstonemovie.databinding.FragmentMovieBinding
+import com.example.capstonemovie.detail.DetailMovieActivity
 import com.example.capstonemovie.movie.adapter.MovieAdapter
 import com.example.capstonemovie.movie.model.MovieUiModel
 import com.example.capstonemovie.movie.viewmodel.MovieViewModel
-import com.example.capstonemovie.moviedetail.DetailMovieActivity
 import com.example.core.domain.utils.Resource
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import kotlin.math.abs
