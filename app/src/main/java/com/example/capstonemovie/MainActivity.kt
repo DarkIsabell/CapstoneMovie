@@ -67,7 +67,7 @@ class MainActivity : AppCompatActivity() {
         return try {
             val clazz = Class.forName(className).asSubclass(Fragment::class.java)
             supportFragmentManager.fragmentFactory.instantiate(classLoader, clazz.name)
-        } catch (e: ClassNotFoundException) {
+        } catch (_: ClassNotFoundException) {
             null
         }
     }
