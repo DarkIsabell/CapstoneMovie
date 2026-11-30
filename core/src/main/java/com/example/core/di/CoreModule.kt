@@ -11,7 +11,7 @@ import com.example.core.domain.repository.MovieRepository
 import com.example.core.domain.usecase.MovieInteractor
 import com.example.core.domain.usecase.MovieUseCase
 import com.example.core.utils.AppExecutors
-import net.sqlcipher.database.SQLiteDatabase
+import com.example.core.utils.PassphraseManager
 import net.sqlcipher.database.SupportFactory
 import okhttp3.CertificatePinner
 import okhttp3.OkHttpClient
@@ -27,8 +27,8 @@ val databaseModule = module {
     factory { get<MovieDatabase>().movieDao() }
 
     single {
-        val passPhrase: ByteArray = SQLiteDatabase.getBytes("doomsday".toCharArray())
-        val factory = SupportFactory(passPhrase)
+        val passphrase = PassphraseManager(androidContext()).getPassphrase()
+        val factory = SupportFactory(passphrase)
         Room.databaseBuilder(
             androidContext(),
             MovieDatabase::class.java, "Movie.db"
@@ -44,8 +44,12 @@ val networkModule = module {
         val certificatePinner = CertificatePinner.Builder()
             .add(hostname, "sha256/yjQVflXE/i5fcT0VLt6FjNtlSCyBtcbVe0efe9pj9js=")
             .add(hostname, "sha256/G9LNNAql897egYsabashkzUCTEJkWBzgoEtk8X/678c=")
-            .add(hostname, "sha256/++MBgDH5WGvLzaUPcf5V8265zx6pSpw3Y7ZCHVJ7g4U=")
+            .add(hostname, "sha256/++MBgDH5WGvL9Bcn5Be30cRcL0f5O+NyoXuWtQdX1aI=")
             .build()
+
+        val loggingInterceptor = HttpLoggingInterceptor().setLevel(
+            if (BuildConfig.DEBUG) HttpLoggingInterceptor.Level.BODY else HttpLoggingInterceptor.Level.NONE
+        )
 
         OkHttpClient.Builder()
             .addInterceptor { chain ->
@@ -54,7 +58,7 @@ val networkModule = module {
                     .build()
                 chain.proceed(req)
             }
-            .addInterceptor(HttpLoggingInterceptor().setLevel(HttpLoggingInterceptor.Level.BODY))
+            .addInterceptor(loggingInterceptor)
             .connectTimeout(120, TimeUnit.SECONDS)
             .readTimeout(120, TimeUnit.SECONDS)
             .certificatePinner(certificatePinner)

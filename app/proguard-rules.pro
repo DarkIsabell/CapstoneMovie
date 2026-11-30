@@ -7,9 +7,6 @@
     public <init>();
 }
 
-# Dynamic Feature Modules & Koin Modules
--keep class com.example.favorite.** { *; }
--keep class com.example.trailer.** { *; }
 
 # SQLCipher
 -keep class net.sqlcipher.** { *; }
@@ -36,8 +33,6 @@
 
 # ViewBinding
 -keep class com.example.capstonemovie.databinding.** { *; }
--keep class com.example.favorite.databinding.** { *; }
--keep class com.example.trailer.databinding.** { *; }
 
 # Parcelable
 -keepclassmembers class * implements android.os.Parcelable {

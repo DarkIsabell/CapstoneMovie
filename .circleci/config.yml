@@ -22,11 +22,17 @@ jobs:
           name: Chmod permissions
           command: sudo chmod +x ./gradlew
       - run:
-          name: Build APK
+          name: Run Android Lint
+          command: ./gradlew lintDebug --stacktrace
+      - run:
+          name: Build Debug APK
           command: ./gradlew assembleDebug --stacktrace
       - run:
-          name: Run Unit Tests
-          command: ./gradlew testDebugUnitTest --stacktrace
+          name: Build Release APK (R8 Verification)
+          command: ./gradlew assembleRelease --stacktrace
+      - run:
+          name: Run Unit Tests & Coverage
+          command: ./gradlew test --stacktrace
       - save_cache:
           paths:
             - ~/.gradle/caches
@@ -35,8 +41,16 @@ jobs:
       - store_artifacts:
           path: app/build/outputs/apk/debug/app-debug.apk
           destination: app-debug.apk
+      - store_artifacts:
+          path: app/build/outputs/apk/release/app-release-unsigned.apk
+          destination: app-release.apk
+      - store_artifacts:
+          path: app/build/reports/lint-results-debug.html
+          destination: lint-report.html
       - store_test_results:
           path: app/build/test-results
+      - store_test_results:
+          path: core/build/test-results
 
 workflows:
   build-pipeline:

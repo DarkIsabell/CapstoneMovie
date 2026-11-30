@@ -1,6 +1,8 @@
 package com.example.capstonemovie
 
 import android.os.Bundle
+import android.util.Log
+import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -67,8 +69,23 @@ class MainActivity : AppCompatActivity() {
         return try {
             val clazz = Class.forName(className).asSubclass(Fragment::class.java)
             supportFragmentManager.fragmentFactory.instantiate(classLoader, clazz.name)
-        } catch (_: ClassNotFoundException) {
+        } catch (e: ClassNotFoundException) {
+            Log.e(TAG, getString(R.string.dynamic_feature_class_not_found, className), e)
+            Toast.makeText(
+                this,
+                getString(R.string.feature_is_not_installed_or_available, className),
+                Toast.LENGTH_SHORT
+            ).show()
+            null
+        } catch (e: Exception) {
+            Log.e(TAG, getString(R.string.failed_to_instantiate_dynamic_fragment, className), e)
+            Toast.makeText(this, getString(R.string.error_loading_feature), Toast.LENGTH_SHORT)
+                .show()
             null
         }
+    }
+
+    companion object {
+        private const val TAG = "MainActivity"
     }
 }
